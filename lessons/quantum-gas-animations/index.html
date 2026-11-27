@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quantum Gases — Interactive Demonstrations</title>
+<style>
+:root{--bg:#f4f5f0;--card:#fff;--ink:#152c3d;--muted:#526b7d;--teal:#007e7d;--blue:#395dad;--orange:#a85017;--line:#d5dfdf;--pale:#f0f4f3;--fermi:#e8ecfa;--bose:#edf7f4;--hole:#faebd8;--shadow:0 4px 18px #19383b08;}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.65;font-size:15px}main{max-width:1100px;margin:auto;padding:32px 18px 48px}header{margin-bottom:24px}h1{font-size:clamp(27px,4vw,38px);letter-spacing:-.045em;line-height:1.15;margin:4px 0 12px}h2{font-size:18px;letter-spacing:-.025em;line-height:1.35;margin:0}p{margin:9px 0} .kicker,.tag{font-size:11px;text-transform:uppercase;letter-spacing:.13em;font-weight:800;color:var(--teal)}.intro{max-width:910px}.formula{font-family:Georgia,"Times New Roman",serif;font-size:22px;font-weight:600;text-align:center;color:#075859;background:#eaf1ef;border-radius:12px;margin:16px 0;padding:15px}.formula sub{font-size:.65em} .card{border:1px solid var(--line);border-radius:18px;background:var(--card);box-shadow:var(--shadow);padding:20px;margin:20px 0 12px;overflow:hidden}.card-head{display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap}.desc,.foot{font-size:13px;color:var(--muted);line-height:1.6}.controls{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin:14px 0 8px}.controls.single{grid-template-columns:1fr}.control{min-width:0}.labelrow{display:flex;justify-content:space-between;gap:10px;font-size:13px;font-weight:750;align-items:baseline;margin-bottom:6px}.labelrow output{color:var(--teal);font-variant-numeric:tabular-nums}input[type=range]{display:block;width:100%;height:22px;margin:0;accent-color:var(--teal);cursor:pointer}.rangeends{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;margin-top:0}.buttons{display:flex;gap:6px;flex-wrap:wrap}button{font:inherit;font-size:13px;font-weight:750;color:var(--ink);background:#f4f7f6;border:1px solid var(--line);border-radius:7px;padding:8px 12px;cursor:pointer}button[aria-pressed=true]{color:white;background:var(--teal);border-color:var(--teal)}button:focus-visible,input:focus-visible{outline:2px solid var(--teal);outline-offset:4px}.viz{width:100%;display:block;overflow:visible;margin:9px auto 0}.viz text{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;fill:var(--muted)}.viz .heading{font-weight:750;fill:var(--ink)}.viz .teal{fill:var(--teal)}.viz .blue{fill:var(--blue)}.viz .orange{fill:var(--orange)}.legend{display:flex;flex-wrap:wrap;align-items:center;gap:8px 15px;margin:9px 0 12px;font-size:12px;color:var(--muted)}.key{display:inline-flex;align-items:center;gap:5px}.dot{width:10px;height:10px;display:inline-block;background:var(--teal);border-radius:100%}.dot.blue{background:var(--blue)}.dot.orange{background:var(--orange)}.dot.empty{background:transparent;border:1px solid #8a9fa5}.dot.hole{background:transparent;border:1.5px dashed var(--orange)}.linekey{width:18px;height:0;border-top:2.5px solid var(--orange)}.linekey.blue{border-color:var(--blue)}.linekey.dashed{border-top:2px dashed #8a9fa5}.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}.stat{background:var(--pale);padding:11px 12px;border-radius:9px;min-width:0}.stat span{color:var(--muted);font-size:11px;display:block;line-height:1.4}.stat strong{font-size:17px;font-weight:800;display:block;margin-top:3px;font-variant-numeric:tabular-nums;line-height:1.35}.between{padding:2px 2px 0;margin:16px 0 20px}.between h2{font-size:17px;margin-bottom:5px}.small{font-size:14px}.thermal{background:#fafcfb}.thermal .chartwrap{border:1px solid var(--line);background:#fff;border-radius:10px;padding:6px}.chartnote{font-size:12px;color:var(--muted);padding:0 5px 5px}footer{margin-top:25px;font-size:12px;color:var(--muted)}
+@media(max-width:650px){main{padding:20px 9px 30px}.card{padding:14px 11px;border-radius:13px}.controls{grid-template-columns:1fr;gap:8px}.stat{padding:9px 8px}.stat span{font-size:10px}.stat strong{font-size:15px}.viz{margin-top:7px}.legend{font-size:10px;gap:5px 8px}.tag{font-size:9px}.formula{font-size:18px}.between{padding:0 5px}.desc,.foot{font-size:12px}h2{font-size:17px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="kicker">Quantum statistical mechanics</div>
+<h1>Quantum gases, made visible</h1>
+<p class="intro">Five interactive demonstrations: from the ground state of a quantum gas to the density of states and thermal excitations of a Fermi sea.</p>
+<div class="formula">F = E − TS</div>
+<p class="intro">At fixed temperature <i>T</i>, volume <i>V</i> and particle number <i>N</i>, thermal equilibrium minimizes the Helmholtz free energy <i>F</i>. The energy <i>E</i> favors low-energy configurations, while the entropy term −<i>TS</i> favors access to more microscopic configurations. At <i>T</i> = 0, <i>F</i> = <i>E</i>, so equilibrium minimizes energy alone. The allowed occupations differ for bosons and fermions.</p>
+</header>
+<section class="card" id="ground-state">
+<div class="card-head"><h2>Fill the states at absolute zero</h2><span class="tag">Try it</span></div>
+<p class="desc">Each box is one available single-particle state. The toy spectrum has equally spaced energies; a spin-degenerate fermion level has two distinct states.</p>
+<div class="controls">
+<div class="control"><label class="labelrow" for="particles">Number of particles <output id="particlesOut">6</output></label><input id="particles" type="range" min="1" max="10" value="6" step="1"><div class="rangeends"><span>1</span><span>10</span></div></div>
+<div class="control"><div class="labelrow">Fermion spin degeneracy</div><div class="buttons" id="spinBtns" role="group" aria-label="Fermion spin degeneracy"><button data-spin="1" aria-pressed="false">1 state</button><button data-spin="2" aria-pressed="true">2 states</button></div></div>
+</div>
+<svg class="viz" id="fillViz" role="img" aria-label="Bose and Fermi gas ground state occupations"></svg>
+<div class="legend"><span class="key"><i class="dot"></i>Boson</span><span class="key"><i class="dot blue"></i>Fermion</span><span class="key"><i class="dot empty"></i>Available state</span><span class="key"><i class="linekey"></i>Fermi energy (marks highest occupied level)</span></div>
+<div class="stats"><div class="stat"><span>Bose total energy / Δ</span><strong id="bEnergy">0</strong></div><div class="stat"><span>Fermi total energy / Δ</span><strong id="fEnergy">6</strong></div><div class="stat"><span>Fermi energy / Δ</span><strong id="fLevel">2</strong></div></div>
+<p class="foot" id="fillNote" aria-live="polite"></p>
+</section>
+<p class="between small">For an ideal Bose gas, Bose statistics allow arbitrarily many bosons to occupy the same single-particle state, so all can occupy a ground state at <i>T</i> = 0. For an ideal Fermi gas, the <b>Pauli exclusion principle</b> allows at most one fermion per spin-resolved state. Fermions therefore fill the lowest available states first. The highest occupied single-particle energy at <i>T</i> = 0 is the <b>Fermi energy</b>, <i>E</i><sub>F</sub>.</p>
+<section class="between"><h2>Why the Fermi sea has no holes at T = 0</h2><p>If a state strictly below the highest occupied energy is empty, a fermion can move down from a higher state and reduce the energy. That is not an energy-minimizing configuration. The occupied states in the ground state form the <b>Fermi sea</b>. States exactly at a degenerate highest level may be partially filled.</p></section>
+<section class="card" id="particle-hole">
+<div class="card-head"><h2>Create particle–hole excitations</h2><span class="tag">Try it</span></div>
+<div class="controls single"><div class="control"><label class="labelrow" for="promoted">Number of particles promoted <output id="promotedOut">2</output></label><input id="promoted" type="range" min="0" max="3" step="1" value="2"><div class="rangeends"><span>0</span><span>3</span></div></div></div>
+<svg class="viz" id="holeViz" viewBox="0 0 960 376" role="img" aria-label="Ground-state Fermi sea compared with an excited configuration"></svg>
+<div class="legend"><span class="key"><i class="dot blue"></i>Occupied</span><span class="key"><i class="dot orange"></i>Excited particle</span><span class="key"><i class="dot hole"></i>Hole</span></div>
+<div class="stats"><div class="stat"><span>Particles (conserved)</span><strong>6</strong></div><div class="stat"><span>Holes in reference sea</span><strong id="holeCount">2</strong></div><div class="stat"><span>Energy added / Δ</span><strong id="addedEnergy">2</strong></div></div>
+<p class="foot">This is a selected microscopic excitation, not a thermal ensemble. At <i>T</i> &gt; 0, thermal equilibrium minimizes <i>F = E − TS</i>, and excited configurations have nonzero statistical weight.</p>
+</section>
+<section class="card" id="momentum-lattice">
+<div class="card-head"><h2>Make the box larger</h2><span class="tag">Try it</span></div>
+<p class="desc">A two-dimensional slice of the allowed 3D momentum lattice with periodic boundary conditions. Axes use units of 2π/<i>L</i><sub>0</sub>; the fixed circle is a reference momentum boundary.</p>
+<div class="controls single"><div class="control"><label class="labelrow" for="boxSize">Box side L / L<sub>0</sub><output id="boxOut">1.50</output></label><input id="boxSize" type="range" min="1" max="3" step="0.05" value="1.5"><div class="rangeends"><span>1</span><span>3</span></div></div></div>
+<svg class="viz" id="latticeViz" viewBox="0 0 960 445" role="img" aria-label="Momentum lattice and fixed reference circle"></svg>
+<div class="stats"><div class="stat"><span>Spacing in k-space (normalized)</span><strong id="spacing">0.667</strong></div><div class="stat"><span>Cell volume (normalized)</span><strong id="cellVolume">0.296</strong></div><div class="stat"><span>3D state density / reference</span><strong id="stateDensity">3.375</strong></div></div>
+<p class="foot">A larger real-space box gives more closely spaced allowed momentum points. The 3D density of momentum points grows in proportion to the real-space volume <i>V</i>.</p>
+</section>
+<div class="formula">Momentum points per unit k-space volume = <span style="white-space:nowrap">V / (2π)<sup>3</sup></span></div>
+<p class="between small">Each point represents an allowed wave vector <i>k</i>. For a cubic box of side <i>L</i>, neighboring points are separated by 2π/<i>L</i>, and each point occupies a cell of volume (2π/<i>L</i>)<sup>3</sup>. Spin degeneracy is counted separately.</p>
+<section class="card" id="density-of-states">
+<div class="card-head"><h2>Why dimension changes the DOS</h2><span class="tag">Try it</span></div>
+<div class="buttons" id="dimBtns" role="group" aria-label="Spatial dimension" style="margin-top:12px"><button data-dim="1" aria-pressed="true">1D</button><button data-dim="2" aria-pressed="false">2D</button><button data-dim="3" aria-pressed="false">3D</button></div>
+<div class="controls single"><div class="control"><label class="labelrow" for="dosEnergy">Energy interval center ε / ε<sub>0</sub><output id="dosOut">1.35</output></label><input id="dosEnergy" type="range" min="0.15" max="2.85" step="0.05" value="1.35"><div class="rangeends"><span>0.15</span><span>2.85</span></div></div></div>
+<svg class="viz" id="dosViz" viewBox="0 0 960 390" role="img" aria-label="Normalized density of states versus energy"></svg>
+<div class="stats"><div class="stat"><span>Dispersion in every dimension</span><strong>ε ∝ k²</strong></div><div class="stat"><span>DOS scaling</span><strong id="dosScaling">1/√ε</strong></div><div class="stat"><span>g(ε) / g(ε₀)</span><strong id="dosValue">0.861</strong></div></div>
+<p class="foot" id="dosNote"></p>
+</section>
+<p class="between small">The density of states counts <b>available</b> states per unit energy, regardless of whether they are occupied. For free particles with ε ∝ k² in <i>d</i> dimensions, g(ε) ∝ ε<sup>d/2−1</sup>.</p>
+<section class="card thermal" id="thermal-smearing">
+<div class="card-head"><h2>Try it: thermal smearing and particle balance</h2><span class="tag">Interactive · Numerical integration</span></div>
+<div class="buttons" style="margin:12px 0 10px"><button aria-pressed="true" disabled style="cursor:default">Fixed N</button></div>
+<div class="chartwrap"><svg class="viz" id="thermalViz" viewBox="0 0 960 412" role="img" aria-label="Occupied density of states at finite temperature with fixed particle number"></svg></div>
+<div class="legend"><span class="key"><i class="linekey blue"></i>Occupied DOS at selected T</span><span class="key"><i class="linekey dashed"></i>T = 0</span><span class="key"><i class="dot orange"></i>Holes below ε<sub>F</sub></span><span class="key"><i class="dot"></i>Particles above ε<sub>F</sub></span></div>
+<div class="controls single"><div class="control"><label class="labelrow" for="temp">Temperature T / T<sub>F</sub><output id="tempOut">0.110</output></label><input id="temp" type="range" min="0" max="0.2" step="0.001" value="0.11"><div class="rangeends"><span>0</span><span>0.20</span></div></div></div>
+<div class="stats"><div class="stat"><span>μ / ε<sub>F</sub></span><strong id="muValue">0.98985</strong></div><div class="stat"><span>Particles above / N<sub>0</sub></span><strong id="aboveValue">11.348%</strong></div><div class="stat"><span>Holes below / N<sub>0</sub></span><strong id="belowValue">11.348%</strong></div></div>
+<p class="foot" id="thermalNote" aria-live="polite"></p>
+</section>
+<p class="between small">At finite temperature the Fermi–Dirac occupation is <span style="white-space:nowrap">f(ε) = 1/[e<sup>(ε−μ)/(k<sub>B</sub>T)</sup> + 1]</span>. The occupied density of states is <i>g</i>(ε)<i>f</i>(ε). For a fixed number of particles, the chemical potential μ adjusts with temperature; each particle excited above the zero-temperature Fermi energy leaves one hole below it. Here <i>T</i><sub>F</sub> = ε<sub>F</sub>/<i>k</i><sub>B</sub>.</p>
+<footer>Ideal, noninteracting gases · Equally spaced levels for the first two demonstrations; continuum free-particle dispersion for the remaining demonstrations.</footer>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const C={ink:'#152c3d',muted:'#526b7d',line:'#d5dfdf',teal:'#007e7d',blue:'#395dad',orange:'#a85017',fermi:'#e8ecfa',bose:'#edf7f4',hole:'#fff1dc',empty:'#f8faf9',outline:'#a9b9bd'};
+const fmt=(n,d=3)=>Number(n).toFixed(d);
+const set=(id,v)=>{$(id).textContent=v;};
+const line=(x1,y1,x2,y2,stroke=C.line,w=1,dash='')=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${stroke}" stroke-width="${w}" ${dash?`stroke-dasharray="${dash}"`:''}/>`;
+const text=(x,y,s,cls='',anchor='start',size=14,extra='')=>`<text x="${x}" y="${y}" class="${cls}" text-anchor="${anchor}" font-size="${size}" ${extra}>${s}</text>`;
+const rect=(x,y,w,h,fill,stroke=C.outline,r=5,dash='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" stroke="${stroke}" ${dash?`stroke-dasharray="${dash}"`:''}/>`;
+const circle=(x,y,r,fill,stroke='none',w=1,dash='')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}" stroke="${stroke}" stroke-width="${w}" ${dash?`stroke-dasharray="${dash}"`:''}/>`;
+const path=(p,fill='none',stroke='none',w=1,dash='')=>`<path d="${p}" fill="${fill}" stroke="${stroke}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round" ${dash?`stroke-dasharray="${dash}"`:''}/>`;
+function setPressed(parent,key,val){parent.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset[key])===val)));}
+let spin=2;
+function drawFill(){
+ const n=Number($('particles').value), ef=Math.floor((n-1)/spin), levels=Math.max(5,ef+2), dy=levels>7?49:63, bottom=56+levels*dy, H=bottom+24;let s='';
+ $('fillViz').setAttribute('viewBox',`0 0 960 ${H}`);
+ s+=text(236,27,'Bose gas','heading teal','middle',17)+text(714,27,'Fermi gas','heading blue','middle',17);
+ let energy=0;for(let j=0;j<n;j++)energy+=Math.floor(j/spin);
+ for(let k=levels-1;k>=0;k--){const y=bottom-k*dy;const base=y+17;
+ s+=line(58,base,431,base)+line(530,base,913,base)+text(42,y+5,`${k}Δ`,'','end');
+ s+=rect(82,y-15,327,32,k===0?C.bose:C.empty,'#b4c9c9');
+ if(k===0){const sep=25;for(let j=0;j<n;j++)s+=circle(245+(j-(n-1)/2)*sep,y+1,9,C.teal);}
+ for(let j=0;j<spin;j++){const x=721+(j-(spin-1)/2)*84;const occupied=k*spin+j<n;s+=rect(x-30,y-15,60,32,occupied?C.fermi:C.empty,'#a4b3c8');if(occupied)s+=circle(x,y+1,10.5,C.blue);if(spin===2)s+=text(x,y+5,j===0?'↑':'↓','','middle',13,`style="fill:${occupied?'#fff':C.muted}"`);}
+ }
+ // The line is drawn slightly above the highest occupied state's box for readability.
+ const ey=bottom-ef*dy-21;s+=line(527,ey,918,ey,C.orange,1.6,'6 4')+text(915,ey-7,'Eꜰ','orange','end',14,'font-weight="700"');
+ $('fillViz').innerHTML=s;set('particlesOut',n);set('fEnergy',energy);set('fLevel',ef);
+ set('fillNote',n%spin===0?'All states through the highest occupied energy level are filled. No lower state is skipped.':'All states strictly below the highest occupied energy are filled. The highest degenerate level is only partially occupied.');
+}
+$('particles').addEventListener('input',drawFill);$('spinBtns').addEventListener('click',e=>{if(e.target.dataset.spin){spin=Number(e.target.dataset.spin);setPressed($('spinBtns'),'spin',spin);drawFill();}});
+function drawHoles(){
+ const n=Number($('promoted').value);const ground=new Set([0,1,2,3,4,5]);const excited=new Set(ground);const moves=[[5,7],[4,6],[3,9]];let extra=0;for(let i=0;i<n;i++){const [a,b]=moves[i];excited.delete(a);excited.add(b);extra+=Math.floor(b/2)-Math.floor(a/2);}let s='';
+ s+=text(235,23,'Ground-state reference','heading','middle',17)+text(724,23,'Selected excited configuration','heading','middle',17);
+ for(let k=5;k>=0;k--){const y=332-k*54;s+=line(42,y+16,450,y+16)+line(513,y+16,923,y+16)+text(30,y+4,`${k}Δ`,'','end')+text(501,y+4,`${k}Δ`,'','end');
+ for(let col=0;col<2;col++)for(let j=0;j<2;j++){const idx=2*k+j,x=166+col*472+j*74,occupied=(col?excited:ground).has(idx),hole=col===1&&ground.has(idx)&&!occupied,prom=col===1&&!ground.has(idx)&&occupied;s+=rect(x-25,y-15,50,31,prom?C.hole:occupied?C.fermi:C.empty,hole?C.orange:'#a9b9bd',5,hole?'5 4':'');if(occupied){s+=circle(x,y,10.5,prom?C.orange:C.blue);s+=text(x,y+4,j===0?'↑':'↓','','middle',12,'style="fill:#fff"');}else if(hole)s+=circle(x,y,10.5,'none',C.orange,1.6,'3 2');}
+ }
+ const ey=332-2*54-23;for(const x of [0,472])s+=line(39+x,ey,450+x,ey,C.orange,1.5,'6 5')+text(449+x,ey-7,'Eꜰ reference','orange','end',13);
+ $('holeViz').innerHTML=s;set('promotedOut',n);set('holeCount',n);set('addedEnergy',extra);
+}
+$('promoted').addEventListener('input',drawHoles);
+function drawLattice(){
+ const L=Number($('boxSize').value),d=1/L,R=2.5,scale=57,cx=314,cy=216,m=Math.floor(3.15/d),px=x=>cx+x*scale,py=y=>cy-y*scale;let s=text(cx,22,'Momentum lattice (kz = 0 slice)','heading','middle',17);s+=circle(cx,cy,R*scale,'#e8ecfa','#96abd9',1.5);s+=line(px(-3.25),cy,px(3.25),cy,'#9db0b4',1.5)+line(cx,py(-3.25),cx,py(3.25),'#9db0b4',1.5)+text(px(3.25)+6,cy+5,'kₓ')+text(cx+9,py(3.25)+5,'kᵧ');let count=0;
+ for(let j=-m;j<=m;j++)for(let i=-m;i<=m;i++){const inside=(i*d)**2+(j*d)**2<=R*R+1e-10;if(inside)count++;s+=circle(px(i*d),py(j*d),L>2.3?3.3:4.3,inside?C.blue:'#a4b6b9');}
+ s+=rect(px(-d/2),py(d/2),d*scale,d*scale,'#007e7d18',C.teal,0)+line(px(d/2),py(d/2),540,104,C.teal,1.5)+line(540,104,624,104,C.teal,1.5);
+ s+=text(633,99,'One lattice cell','heading teal','start',17)+text(633,125,'Spacing = 2π/L','','start',16)+text(633,185,'Points inside reference circle','','start',16)+text(633,221,count,'heading blue','start',30)+text(633,264,'Exact count in this 2D slice.')+text(633,288,'The full problem uses 3D cubes.')+text(cx,427,'Fixed radius: 2.5 (2π/L₀)','','middle',16);
+ $('latticeViz').innerHTML=s;set('boxOut',fmt(L,2));set('spacing',fmt(d));set('cellVolume',fmt(d**3));set('stateDensity',fmt(L**3));
+}
+$('boxSize').addEventListener('input',drawLattice);
+function axes(x0,y0,w,h,xmax,ymax,xTicks,yTicks,xLabel,yLabel){let s=text(x0,y0-12,yLabel,'','start',16);for(const y of yTicks){const yy=y0+h-y/ymax*h;s+=line(x0,yy,x0+w,yy)+text(x0-12,yy+4,y,'','end',13);}for(const x of xTicks){const xx=x0+x/xmax*w;s+=line(xx,y0+h,xx,y0+h+6,'#8b9ea5')+text(xx,y0+h+23,x,'','middle',13);}s+=line(x0,y0,x0,y0+h,'#8b9ea5',1.4)+line(x0,y0+h,x0+w,y0+h,'#8b9ea5',1.4)+text(x0+w/2,y0+h+48,xLabel,'','middle',16);return s;}
+function poly(points){return points.map((p,i)=>`${i?'L':'M'}${p[0].toFixed(2)},${p[1].toFixed(2)}`).join(' ');}
+let dim=1;
+function drawDOS(){const e=Number($('dosEnergy').value),x0=78,y0=30,w=850,h=288,xmax=3,ymax=4,px=x=>x0+w*x/xmax,py=y=>y0+h-h*y/ymax,g=x=>Math.pow(x,dim/2-1);let s=axes(x0,y0,w,h,xmax,ymax,[0,.5,1,1.5,2,2.5,3],[0,1,2,3,4],'Energy / reference energy','Normalized density of states');
+ s+=line(x0,py(1),x0+w,py(1),'#a2b8bc',1.2,'5 4');const lo=e-.075,hi=e+.075;const band=[[px(lo),py(0)]];for(let i=0;i<=40;i++){const x=lo+(hi-lo)*i/40;band.push([px(x),py(Math.min(4,g(x)))]);}band.push([px(hi),py(0)]);s+=path(poly(band)+' Z','#007e7d40');const points=[];const start=dim===1?1/16:0;for(let i=0;i<=500;i++){const x=start+(3-start)*i/500;points.push([px(x),py(g(x))]);}s+=path(poly(points),'none',C.teal,3.4);s+=line(px(e),py(0),px(e),py(g(e)),C.orange,1.2,'5 4')+circle(px(e),py(g(e)),6.5,C.orange,'#fff',1.7);
+ $('dosViz').innerHTML=s;set('dosOut',fmt(e,2));set('dosValue',fmt(g(e)));set('dosScaling',['','1/√ε','Constant','√ε'][dim]);set('dosNote',['','In 1D there are only two momentum directions at a given nonzero energy. The shrinking momentum interval per unit energy makes the DOS fall.','In 2D the growing circumference of a momentum shell exactly compensates for its shrinking thickness per unit energy. The DOS is constant.','In 3D the surface area of a momentum shell grows faster than its thickness shrinks. The DOS increases as the square root of energy.'][dim]);}
+$('dosEnergy').addEventListener('input',drawDOS);$('dimBtns').addEventListener('click',e=>{if(e.target.dataset.dim){dim=Number(e.target.dataset.dim);setPressed($('dimBtns'),'dim',dim);drawDOS();}});
+// Dimensionless 3D DOS: epsilon_F*g(epsilon)/N0 = (3/2)*sqrt(u), u=epsilon/epsilon_F.
+// Transform u = v^2 so the integrand is smooth at u=0. Simpson quadrature and bisection.
+function occupation(u,mu,t){if(t===0)return u<mu?1:u>mu?0:.5;const a=(u-mu)/t;return a>40?Math.exp(-a):a< -40?1:1/(1+Math.exp(a));}
+function integrate(fn,a,b,n=1200){if(n%2)n++;const step=(b-a)/n;let sum=fn(a)+fn(b);for(let i=1;i<n;i++)sum+=(i%2?4:2)*fn(a+i*step);return sum*step/3;}
+function particleBalance(mu,t){
+ if(t===0)return {above:0,below:0,N:1};
+ // Integrate only over the non-negligible tails, resolving the scale k_B T.
+ const lo=Math.sqrt(Math.max(0,Math.min(1,mu)-40*t));
+ const hi=Math.sqrt(Math.max(1,mu)+40*t);
+ const above=integrate(v=>3*v*v*occupation(v*v,mu,t),1,hi,1000);
+ const below=integrate(v=>3*v*v*occupation(2*mu-v*v,mu,t),lo,1,1000);
+ return {above,below,N:1+above-below};
+}
+function numberAt(mu,t){return particleBalance(mu,t).N;}
+function chemicalPotential(t){if(t===0)return 1;let a=-1,b=1.5;for(let i=0;i<48;i++){const m=(a+b)/2;if(numberAt(m,t)>1)b=m;else a=m;}return(a+b)/2;}
+function thermalSamples(a,b,mu,t,n){
+ const xs=Array.from({length:n+1},(_,i)=>a+(b-a)*i/n);
+ if(t>0){for(let j=-80;j<=80;j++){const x=mu+j*t/8;if(x>a&&x<b)xs.push(x);}}
+ if(1>a&&1<b)xs.push(1);
+ return xs.sort((a,b)=>a-b);
+}
+function drawThermal(){
+ const t=Number($('temp').value);const mu=chemicalPotential(t);const {above,below,N}=particleBalance(mu,t);const x0=76,y0=34,w=849,h=300,xmax=2.5,ymax=1.8,px=x=>x0+w*x/xmax,py=y=>y0+h-h*y/ymax,dos=x=>1.5*Math.sqrt(x),occ=x=>dos(x)*occupation(x,mu,t);let s=axes(x0,y0,w,h,xmax,ymax,[0,.5,1,1.5,2,2.5],[0,.5,1,1.5],'Energy / εꜰ','Occupied DOS · εꜰ g f / N₀');
+ const ground=[];for(let i=0;i<=250;i++){let x=i/250;ground.push([px(x),py(dos(x))]);}
+ if(t>0){const holes=ground.slice();for(const x of thermalSamples(0,1,mu,t,250).reverse())holes.push([px(x),py(occ(x))]);s+=path(poly(holes)+' Z','#b8681a30');const particles=[[px(1),py(0)]];for(const x of thermalSamples(1,2.5,mu,t,450))particles.push([px(x),py(occ(x))]);particles.push([px(2.5),py(0)]);s+=path(poly(particles)+' Z','#007e7d49');}
+ s+=path(poly([...ground,[px(1),py(0)],[px(2.5),py(0)]]),'none','#8a9fa5',2,'6 4');
+ if(t===0){s+=path(poly([...ground,[px(1),py(0)],[px(2.5),py(0)]]),'none',C.blue,3.4);}else{const pts=[];for(const x of thermalSamples(0,xmax,mu,t,650))pts.push([px(x),py(occ(x))]);s+=path(poly(pts),'none',C.blue,3.4);}
+ s+=line(px(1),y0,px(1),y0+h,'#8a9fa5',1.5,'5 4')+text(px(1)+8,y0+18,'εꜰ','','start',14);if(t>0){s+=line(px(mu),y0,px(mu),y0+h,C.orange,1.5,'4 3')+text(px(mu)-9,y0+38,'μ','orange','end',16);}else s+=text(px(1)-8,y0+38,'μ = εꜰ','orange','end',14);
+ $('thermalViz').innerHTML=s;set('tempOut',fmt(t,3));set('muValue',fmt(mu,5));set('aboveValue',fmt(above*100,3)+'%');set('belowValue',fmt(below*100,3)+'%');set('thermalNote',`N(T)/N₀ = ${fmt(N,5)}. ${t===0?'At absolute zero, the sea is filled and there are no particle–hole excitations.':'The particle and hole counts balance because μ is adjusted to keep N fixed.'}`);
+}
+$('temp').addEventListener('input',drawThermal);
+drawFill();drawHoles();drawLattice();drawDOS();drawThermal();
+</script>
+</body>
+</html>
