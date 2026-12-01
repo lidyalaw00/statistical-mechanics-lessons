@@ -1,9 +1,31 @@
-# Statistical mechanics lessons
+# Statistical Mechanics — Interactive Lessons
 
-This repository publishes standalone teaching pages through GitHub Pages. The site homepage has no lesson directory. Share each lesson’s direct URL with the intended students.
+This website provides supplementary learning resources to help students understand statistical mechanics through explanations, visualizations, and interactive exercises.
 
-## Add another page
+## 🌐 Website
 
-Create a folder such as `lessons/new-topic/` and put its HTML in `lessons/new-topic/index.html`. Commit to `main`; GitHub Pages will publish it at the corresponding `/lessons/new-topic/` URL. Keep the root homepage free of lesson links.
+[Access the learning website here](https://lidyalaw00.github.io/statistical-mechanics-lessons/)
 
-GitHub Pages and this public repository do not enforce access control: anyone who learns a URL, or browses the repository, can view a lesson. `robots.txt` and `noindex` discourage search indexing but cannot make the pages private.
+## Quantum Gases
+
+Students can explore:
+
+- **Quantum Gases, Made Visible** — interactive demonstrations of ground states, density of states, the Fermi sea, and thermal excitations.
+- **From Nonrelativistic to Ultrarelativistic Regimes** — how compression or heating can move Fermi and Bose gases into a relativistic regime.
+- **From Schrödinger to Dirac** — how the Hamiltonian gives parabolic and relativistic dispersions.
+- **The Ultrarelativistic Fermi Gas** — the relativistic dispersion and thermodynamics of an electron gas.
+- **Pauli Paramagnetism** — spin polarization and magnetic susceptibility of a Fermi sea.
+
+## Interacting Gases
+
+- **Mayer Cluster Diagrams and the Virial Expansion** — how particle interactions become diagrams and contribute to the equation of state.
+
+The lessons include interactive diagrams, quizzes, and optional derivations.
+
+## Important Notes
+
+- This website is intended as a supplementary learning resource and does **not cover the entire lecture material**.
+- The materials are AI-assisted and may contain errors. Feedback and suggestions for improvement are welcome.
+- Additional learning materials may be added as time permits.
+
+**Happy learning and practicing! :D**

@@ -1,4 +1,112 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow, noarchive"><title>Statistical mechanics lessons</title><style>body{font:18px/1.6 system-ui,sans-serif;max-width:38rem;margin:15vh auto;padding:0 1.5rem;color:#172e39}</style></head><body><h1>Statistical mechanics lessons</h1><p>Please use the direct lesson link shared by your instructor.</p><!-- Cloudflare Web Analytics -->
-<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"6ec2ae94e53b455283675075dbb7ed6a"}'></script>
-<!-- End Cloudflare Web Analytics -->
-</body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="Interactive lessons on quantum gases, relativistic particles, Pauli paramagnetism, and Mayer cluster diagrams.">
+  <title>Statistical Mechanics Lessons</title>
+  <style>
+    :root { --ink:#18323d; --muted:#526a76; --teal:#087b76; --line:#d9e6e9; --bg:#f5f9fa; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.6 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+    .wrap { width:min(1100px,calc(100% - 40px)); margin-inline:auto; }
+    .site-header { background:#fff; border-bottom:1px solid var(--line); }
+    .site-header .wrap { display:flex; align-items:center; min-height:70px; }
+    .brand { color:var(--ink); font-weight:750; letter-spacing:-.025em; text-decoration:none; }
+    .brand span { color:var(--teal); }
+    .hero { position:relative; overflow:hidden; padding:clamp(68px,10vw,120px) 0 clamp(70px,9vw,105px); background:radial-gradient(circle at 80% 25%,#cce9e3 0,transparent 36%),linear-gradient(135deg,#edf7f5,#f4f8fb 65%); border-bottom:1px solid var(--line); }
+    .hero .wrap { position:relative; }
+    .hero-copy { max-width:690px; position:relative; z-index:1; }
+    .eyebrow { margin:0 0 18px; color:#076d68; font-size:.88rem; font-weight:800; letter-spacing:.12em; text-transform:uppercase; }
+    h1 { margin:0; font-size:clamp(2.7rem,6vw,5rem); line-height:1.05; letter-spacing:-.055em; }
+    .hero p:last-child { max-width:620px; margin:26px 0 0; color:#3d5865; font-size:clamp(1.05rem,2vw,1.22rem); }
+    .motif { position:absolute; top:-38px; right:-26px; width:330px; height:330px; opacity:.48; }
+    .motif circle,.motif path { fill:none; stroke:#408b8b; stroke-width:1.5; }
+    .motif .dot { fill:#16837d; stroke:none; }
+    .lessons { padding:64px 0 88px; }
+    .section-header { max-width:650px; margin-bottom:28px; }
+    h2 { margin:0 0 8px; font-size:clamp(1.8rem,3vw,2.3rem); letter-spacing:-.035em; line-height:1.2; }
+    .section-header p { margin:0; color:var(--muted); }
+    .grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; }
+    .card { display:flex; flex-direction:column; min-height:270px; padding:27px; border:1px solid var(--line); border-radius:17px; background:#fff; color:inherit; text-decoration:none; box-shadow:0 8px 24px #143c4608; transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease; }
+    .card:hover { transform:translateY(-4px); border-color:#91cac3; box-shadow:0 14px 32px #143c4614; }
+    .card:focus-visible,.brand:focus-visible { outline:3px solid var(--teal); outline-offset:4px; }
+    .tag { color:#08716c; font-size:.86rem; font-weight:750; }
+    .card h3 { margin:17px 0 12px; font-size:1.3rem; line-height:1.25; letter-spacing:-.025em; }
+    .card p { margin:0; color:var(--muted); font-size:.96rem; }
+    .card .open { margin-top:auto; padding-top:26px; color:#086f6a; font-size:.92rem; font-weight:750; }
+    footer { border-top:1px solid var(--line); padding:24px 0 38px; color:var(--muted); font-size:.9rem; }
+    footer p { margin:0; }
+    @media (max-width:900px) { .grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .motif { width:250px; height:250px; opacity:.25; } }
+    @media (max-width:600px) { .wrap { width:min(100% - 28px,1100px); } .grid { grid-template-columns:1fr; } .card { min-height:0; } .lessons { padding:48px 0 64px; } .motif { right:-100px; top:12px; } }
+    @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } .card { transition:none; } }
+  </style>
+</head>
+<body>
+  <header class="site-header"><div class="wrap"><a class="brand" href="./" aria-label="Statistical mechanics lessons home">Statistical mechanics <span>lessons</span></a></div></header>
+  <main>
+    <section class="hero" aria-labelledby="page-title">
+      <div class="wrap">
+        <div class="hero-copy">
+          <p class="eyebrow">Interactive physics lessons</p>
+          <h1 id="page-title">Statistical mechanics, one idea at a time.</h1>
+          <p>Explore quantum gases, relativistic particles, magnetic response, and interacting gases through clear explanations and interactive exercises.</p>
+        </div>
+        <svg class="motif" viewBox="0 0 330 330" aria-hidden="true" focusable="false">
+          <circle cx="165" cy="165" r="58"/><circle cx="165" cy="165" r="103"/><circle cx="165" cy="165" r="148"/>
+          <path d="M17 165h296M165 17v296"/>
+          <circle class="dot" cx="223" cy="165" r="7"/><circle class="dot" cx="106" cy="81" r="7"/><circle class="dot" cx="165" cy="313" r="7"/>
+        </svg>
+      </div>
+    </section>
+    <section class="lessons wrap" aria-labelledby="lessons-title">
+      <div class="section-header"><h2 id="lessons-title">Explore the lessons</h2><p>Choose any topic. Each lesson opens as its own interactive page.</p></div>
+      <div class="grid">
+        <a class="card" href="lessons/quantum-gas-animations/">
+          <span class="tag">Quantum gases · Demonstrations</span>
+          <h3>Quantum gases, made visible</h3>
+          <p>Explore five interactive demonstrations, from ground states to the Fermi sea and thermal excitations.</p>
+          <span class="open">Open lesson</span>
+        </a>
+        <a class="card" href="lessons/quantum-gases-relativistic/">
+          <span class="tag">Quantum gases · Relativity</span>
+          <h3>From nonrelativistic to ultrarelativistic</h3>
+          <p>See how compression or heating changes momentum and energy in ideal Fermi and Bose gases.</p>
+          <span class="open">Open lesson</span>
+        </a>
+        <a class="card" href="lessons/schrodinger-dirac-dispersion/">
+          <span class="tag">Dispersion · Foundations</span>
+          <h3>From Schrödinger to Dirac</h3>
+          <p>Connect the Hamiltonian to the parabolic and relativistic energy–momentum relations.</p>
+          <span class="open">Open lesson</span>
+        </a>
+        <a class="card" href="lessons/dirac-ultrarelativistic-fermi-gas/">
+          <span class="tag">Fermi gases · Relativity</span>
+          <h3>The ultrarelativistic Fermi gas</h3>
+          <p>Follow the relativistic dispersion into the thermodynamics of an electron gas.</p>
+          <span class="open">Open lesson</span>
+        </a>
+        <a class="card" href="lessons/pauli-paramagnetism/">
+          <span class="tag">Fermi gases · Magnetism</span>
+          <h3>Pauli paramagnetism</h3>
+          <p>Understand how a weak magnetic field polarizes a Fermi sea, even at zero temperature.</p>
+          <span class="open">Open lesson</span>
+        </a>
+        <a class="card" href="lessons/mayer-cluster-diagrams/">
+          <span class="tag">Interacting gases · Virial expansion</span>
+          <h3>Mayer cluster diagrams</h3>
+          <p>Read interaction diagrams and connect them to the virial expansion of a real gas.</p>
+          <span class="open">Open lesson</span>
+        </a>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap"><p>Supplementary lessons for learning and practice.</p></div></footer>
+  <!-- Cloudflare Web Analytics -->
+  <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"6ec2ae94e53b455283675075dbb7ed6a"}'></script>
+  <!-- End Cloudflare Web Analytics -->
+</body>
+</html>
