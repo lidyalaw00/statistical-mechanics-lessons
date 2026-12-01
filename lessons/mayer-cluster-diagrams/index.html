@@ -78,4 +78,7 @@ function updateBuilder(){let active=checks.filter(c=>c.checked).map(c=>c.dataset
 checks.forEach(c=>c.addEventListener('change',updateBuilder));document.getElementById('clearbonds').addEventListener('click',()=>{checks.forEach(c=>c.checked=false);updateBuilder()});
 document.getElementById('reset').addEventListener('click',()=>{solved.clear();quizzes.forEach(b=>{b.querySelectorAll('.opt').forEach(o=>{o.disabled=false;o.classList.remove('right','wrong')});const fb=b.querySelector('.feedback');fb.textContent='';fb.className='feedback';b.querySelector('.unlock-note').textContent='Answer correctly to reveal the next section.';b.querySelector('.next').hidden=true});sections.forEach((s,i)=>s.hidden=i>0);checks.forEach(c=>c.checked=false);pot.value=1;updatePot();updateBuilder();progress();window.scrollTo({top:0,behavior:'instant'})});
 progress();updatePot();updateBuilder();
-</script></body></html>
+</script><!-- Cloudflare Web Analytics -->
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"6ec2ae94e53b455283675075dbb7ed6a"}'></script>
+<!-- End Cloudflare Web Analytics -->
+</body></html>

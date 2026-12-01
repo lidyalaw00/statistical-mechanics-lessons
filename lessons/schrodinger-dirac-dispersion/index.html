@@ -124,5 +124,8 @@ document.getElementById('pValue').textContent=p.toFixed(2);slider.setAttribute('
 function setMode(m){mode=m;kTab.setAttribute('aria-pressed',String(m==='kinetic'));dTab.setAttribute('aria-pressed',String(m==='dirac'));document.getElementById('legend').innerHTML=m==='kinetic'?'<span><i class="swatch exact"></i>Exact relativistic</span><span><i class="swatch nr"></i>Nonrelativistic</span><span><i class="swatch ur"></i>Ultrarelativistic</span>':'<span><i class="swatch exact"></i>Positive-energy branch</span><span><i class="swatch neg"></i>Negative-energy branch</span>';draw();}kTab.addEventListener('click',()=>setMode('kinetic'));dTab.addEventListener('click',()=>setMode('dirac'));slider.addEventListener('input',draw);draw();updateProgress();
 })();
 </script>
+<!-- Cloudflare Web Analytics -->
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"6ec2ae94e53b455283675075dbb7ed6a"}'></script>
+<!-- End Cloudflare Web Analytics -->
 </body>
 </html>

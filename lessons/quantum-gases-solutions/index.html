@@ -9382,4 +9382,7 @@ bind(['hwMagEnergyB'],drawHwMag);
 // Chapter navigation.
 const links=[...document.querySelectorAll('#nav a')],jump=$('jump');for(const l of links){const opt=document.createElement('option');opt.value=l.getAttribute('href');opt.textContent=l.textContent.trim();jump.append(opt);}jump.addEventListener('change',()=>{document.querySelector(jump.value)?.scrollIntoView()});let ticking=false;function navUpdate(){let active=links[0];for(const l of links){const sec=document.querySelector(l.getAttribute('href'));if(sec.getBoundingClientRect().top<150)active=l;}for(const l of links){l.classList.toggle('active',l===active);if(l===active)l.setAttribute('aria-current','location');else l.removeAttribute('aria-current');}jump.value=active.getAttribute('href');ticking=false;}window.addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(navUpdate)}},{passive:true});navUpdate();
 </script>
+<!-- Cloudflare Web Analytics -->
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"6ec2ae94e53b455283675075dbb7ed6a"}'></script>
+<!-- End Cloudflare Web Analytics -->
 </body></html>
