@@ -98,7 +98,7 @@ function drawFill(){
  for(let j=0;j<spin;j++){const x=721+(j-(spin-1)/2)*84;const occupied=k*spin+j<n;s+=rect(x-30,y-15,60,32,occupied?C.fermi:C.empty,'#a4b3c8');if(occupied)s+=circle(x,y+1,10.5,C.blue);if(spin===2)s+=text(x,y+5,j===0?'↑':'↓','','middle',13,`style="fill:${occupied?'#fff':C.muted}"`);}
  }
  // The line is drawn slightly above the highest occupied state's box for readability.
- const ey=bottom-ef*dy-21;s+=line(527,ey,918,ey,C.orange,1.6,'6 4')+text(915,ey-7,'Eꜰ','orange','end',14,'font-weight="700"');
+ const ey=bottom-ef*dy-21;s+=line(527,ey,918,ey,C.orange,1.6,'6 4')+text(915,ey-7,'E<tspan baseline-shift="sub" font-size="75%">F</tspan>','orange','end',14,'font-weight="700"');
  $('fillViz').innerHTML=s;set('particlesOut',n);set('fEnergy',energy);set('fLevel',ef);
  set('fillNote',n%spin===0?'All states through the highest occupied energy level are filled. No lower state is skipped.':'All states strictly below the highest occupied energy are filled. The highest degenerate level is only partially occupied.');
 }
@@ -109,7 +109,7 @@ function drawHoles(){
  for(let k=5;k>=0;k--){const y=332-k*54;s+=line(42,y+16,450,y+16)+line(513,y+16,923,y+16)+text(30,y+4,`${k}Δ`,'','end')+text(501,y+4,`${k}Δ`,'','end');
  for(let col=0;col<2;col++)for(let j=0;j<2;j++){const idx=2*k+j,x=166+col*472+j*74,occupied=(col?excited:ground).has(idx),hole=col===1&&ground.has(idx)&&!occupied,prom=col===1&&!ground.has(idx)&&occupied;s+=rect(x-25,y-15,50,31,prom?C.hole:occupied?C.fermi:C.empty,hole?C.orange:'#a9b9bd',5,hole?'5 4':'');if(occupied){s+=circle(x,y,10.5,prom?C.orange:C.blue);s+=text(x,y+4,j===0?'↑':'↓','','middle',12,'style="fill:#fff"');}else if(hole)s+=circle(x,y,10.5,'none',C.orange,1.6,'3 2');}
  }
- const ey=332-2*54-23;for(const x of [0,472])s+=line(39+x,ey,450+x,ey,C.orange,1.5,'6 5')+text(449+x,ey-7,'Eꜰ reference','orange','end',13);
+ const ey=332-2*54-23;for(const x of [0,472])s+=line(39+x,ey,450+x,ey,C.orange,1.5,'6 5')+text(449+x,ey-7,'E<tspan baseline-shift="sub" font-size="75%">F</tspan> reference','orange','end',13);
  $('holeViz').innerHTML=s;set('promotedOut',n);set('holeCount',n);set('addedEnergy',extra);
 }
 $('promoted').addEventListener('input',drawHoles);
