@@ -19,6 +19,7 @@ Students can explore:
 ## Interacting Gases
 
 - **Mayer Cluster Diagrams and the Virial Expansion** — how particle interactions become diagrams and contribute to the equation of state.
+- [Square-well interactions and the second virial coefficient](lessons/square-well-virial.html) — derive the Mayer function, compare the exact coefficient with its high-temperature approximation, and find the Boyle temperature.
 
 The lessons include interactive diagrams, quizzes, and optional derivations.
 
