@@ -28,3 +28,10 @@ For commercial reuse of covered content or permission beyond this license, conta
 These are supplementary, AI-assisted learning materials and may contain errors. The license includes a disclaimer of warranties and limitation of liability as set out in its legal code. Licensing does not certify the accuracy of the content or ownership of third-party material.
 
 Applied to this repository on 2 December 2026. Prior third-party licenses and permissions remain unaffected.
+
+
+## Source acknowledgment
+
+Adapted from Prof. Denis Kochan’s lecture notes and homeworks (NCKU and QFort).
+
+The CC BY-NC-SA 4.0 grant applies only to original contributions in which Lidya holds rights. It does not relicense the professors’ lecture notes, homework questions, or protected material adapted from them. Their authors retain their rights; inclusion does not imply endorsement or permission for further reuse.
