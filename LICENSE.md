@@ -25,7 +25,7 @@ No exclusive rights are claimed over scientific facts, mathematical formulas, id
 
 For commercial reuse of covered content or permission beyond this license, contact [lidyalaw00](https://github.com/lidyalaw00). Third-party permissions must be obtained from the relevant rights holders.
 
-These are supplementary, AI-assisted learning materials and may contain errors. The license includes a disclaimer of warranties and limitation of liability as set out in its legal code. Licensing does not certify the accuracy of the content or ownership of third-party material.
+AI tools helped prepare these supplementary learning materials. Anyone who spots an error in an explanation, equation, quiz, or solution is welcome to [report it on GitHub](https://github.com/lidyalaw00/statistical-mechanics-lessons/issues). The license includes a disclaimer of warranties and limitation of liability as set out in its legal code. Licensing does not certify the accuracy of the content or ownership of third-party material.
 
 Applied to this repository on 2 December 2026. Prior third-party licenses and permissions remain unaffected.
 

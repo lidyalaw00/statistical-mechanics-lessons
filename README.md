@@ -25,7 +25,7 @@ The lessons include interactive diagrams, quizzes, and optional derivations.
 ## Important Notes
 
 - This website is intended as a supplementary learning resource and does **not cover the entire lecture material**.
-- The materials are AI-assisted and may contain errors. Feedback and suggestions for improvement are welcome.
+- AI tools helped prepare these materials. Anyone who spots an error in an explanation, equation, quiz, or solution is welcome to [report it on GitHub](https://github.com/lidyalaw00/statistical-mechanics-lessons/issues).
 - Additional learning materials may be added as time permits.
 
 **Happy learning and practicing! :D**
