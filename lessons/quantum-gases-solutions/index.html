@@ -17,8 +17,14 @@
 @media(max-width:660px){.hw-cards{grid-template-columns:1fr}.hw .hw-part{padding:17px 12px}.hw .step{padding-left:31px}.hw .step:before{width:23px;height:23px}.hw .step:after{left:11px;top:30px}.hw .eq{font-size:1rem}.hw .eq math{font-size:.97em}.hw .hw-demo .metric output{font-size:.94rem}.hw .panel-head{flex-wrap:wrap}.hw .hw-part{scroll-margin-top:65px}.hero-link.hw-hero{margin-left:0;display:table;margin-top:12px}.hw .metrics .name{font-size:.68rem}}
 @media print{.sidebar,.mobile-nav,.controls,.segmented,.hero-link,.hw-jumps{display:none!important}.layout{display:block}.content{padding:0;max-width:none}.hw .panel{box-shadow:none}.hw .eq{overflow:visible}.hw .hw-part{break-inside:auto}.hw .hw-demo{break-inside:avoid}.section{padding:20px 0}}
 </style>
-</head>
-<body>
+<style id="course-navigation-style">
+.course-home-header{display:block!important;position:relative;z-index:5;margin:0!important;padding:12px 20px!important;border:0;border-bottom:1px solid #dbe5e6;border-radius:0;background:#f1f7f7;color:#225759;font:600 14px/1.5 system-ui,sans-serif;text-align:center;width:100%;box-sizing:border-box}
+.course-home-header a{color:inherit!important;text-decoration:none!important;display:inline-block;padding:3px 8px}.course-home-header a:hover{text-decoration:underline!important}
+.course-license-footer{display:flex!important;flex-direction:column;align-items:center;gap:12px;clear:both;position:relative;width:100%;box-sizing:border-box;margin:32px 0 0!important;padding:24px 20px!important;border:0;border-top:1px solid #dbe5e6;border-radius:0;background:#f1f7f7;color:#46676a;font:12px/1.6 system-ui,sans-serif;text-align:center}
+.course-license-footer .course-license-links{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 18px}.course-license-footer a{color:inherit!important;text-decoration:none!important}.course-license-footer a:hover{text-decoration:underline!important}.course-license-footer .course-license-badge{border:1px solid #b6cecf;border-radius:999px;padding:5px 12px;font-size:11px;font-weight:600;letter-spacing:.04em}.course-home-header a:focus-visible,.course-license-footer a:focus-visible{outline:2px solid #087b76;outline-offset:4px}
+@media print{.course-home-header,.course-license-footer{display:none!important}}
+</style></head>
+<body><nav class="course-home-header" aria-label="Course home"><a href="/statistical-mechanics-lessons/">← Statistical Mechanics Lessons</a></nav>
 <div class="mobile-nav"><label for="jump">Chapter</label><select id="jump" aria-label="Jump to chapter"></select></div>
 <div class="layout"><aside class="sidebar"><div class="brand">Quantum Gases<small>Interactive physics notes</small></div><nav id="nav" aria-label="Chapters">
 <a href="#states"><span>01</span> States &amp; particles</a><a href="#degeneracy"><span>02</span> Degeneracy &amp; spin</a><a href="#temperature"><span>03</span> Energy, entropy &amp; holes</a><a href="#statistics"><span>04</span> Quantum statistics</a><a href="#dispersion"><span>05</span> Momentum &amp; dispersion</a><a href="#lattice"><span>06</span> Counting in k-space</a><a href="#dos"><span>07</span> Density of states</a><a href="#thermal"><span>08</span> Filling the Fermi sea</a><a href="#sommerfeld"><span>09</span> Chemical potential</a><a href="#summary"><span>10</span> The big picture</a>
@@ -9385,4 +9391,4 @@ const links=[...document.querySelectorAll('#nav a')],jump=$('jump');for(const l 
 <!-- Cloudflare Web Analytics -->
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"6ec2ae94e53b455283675075dbb7ed6a"}'></script>
 <!-- End Cloudflare Web Analytics -->
-</body></html>
+<footer class="course-license-footer"><span>Original educational content</span><div class="course-license-links"><a class="course-license-badge" rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a><a href="/statistical-mechanics-lessons/license.html">Scope and third-party exceptions ↗</a></div><a href="#">Back to top ↑</a></footer></body></html>
