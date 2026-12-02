@@ -143,7 +143,7 @@ sub,sup{font-size:.75em;line-height:0}sub{vertical-align:sub}sup{vertical-align:
 // Native HTML subscripts/superscripts, including in dynamically generated text.
 function setMathText(el,text){
   const f=document.createDocumentFragment();
-  const pattern=/([pEkε])_(typ|[FB0-9]+)|n\^\((1\/3|2\/3)\)/g;
+  const pattern=/([pEkεT])_(typ|[FB0-9]+)|n\^\((1\/3|2\/3)\)/g;
   let last=0;
   for(const m of text.matchAll(pattern)){
     f.append(document.createTextNode(text.slice(last,m.index)));
@@ -228,12 +228,12 @@ function progress(){
  document.querySelector('#bar').style.width=`${100*solved.size/quizzes.length}%`;
  document.querySelector('#complete').textContent=solved.size===quizzes.length?'All '+quizzes.length+' quizzes completed. You have the key ideas!':'';
  targets.forEach((ids,i)=>[ids].flat().forEach(id=>document.getElementById(id).hidden=!solved.has(i)));
- document.querySelectorAll('nav a').forEach(a=>a.setAttribute('aria-disabled',String(document.querySelector(a.getAttribute('href')).hidden)));
+ document.querySelectorAll('nav a[href^="#"]').forEach(a=>a.setAttribute('aria-disabled',String(document.querySelector(a.getAttribute('href')).hidden)));
 }
 function makeQuizzes(){quizzes.forEach((q,i)=>{let [question,correct,opts]=data[i];q.innerHTML=`<div class="qtag">Check your understanding · ${i+1}</div><p class="question"></p><div class="opts"></div><div class="feedback" role="status" aria-live="polite"></div><p class="unlock-note">Answer correctly to ${i===quizzes.length-1?'reveal the takeaway':'unlock the next part'}.</p>`;setMathText(q.querySelector('.question'),question);let wrap=q.querySelector('.opts'),feed=q.querySelector('.feedback'),note=q.querySelector('.unlock-note');opts.forEach(([label,why],j)=>{let b=document.createElement('button');b.className='opt';b.type='button';setMathText(b,String.fromCharCode(65+j)+'. '+label);b.addEventListener('click',()=>{if(solved.has(i))return;wrap.querySelectorAll('button').forEach(o=>{o.classList.remove('wrong','right');o.removeAttribute('aria-pressed')});b.setAttribute('aria-pressed','true');let right=j===correct;b.classList.add(right?'right':'wrong');feed.className='feedback '+(right?'good':'bad');setMathText(feed,(right?'Correct! ':'Not quite. ')+why+(right?'':' Try again.'));if(right){solved.add(i);wrap.querySelectorAll('button').forEach(o=>o.disabled=true);note.textContent=i===quizzes.length-1?'Lesson complete!':'Next part unlocked. Continue below.';progress();}});wrap.append(b);});});}
-document.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',e=>{if(a.getAttribute('aria-disabled')==='true')e.preventDefault();}));
+document.querySelectorAll('nav a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{if(a.getAttribute('aria-disabled')==='true')e.preventDefault();}));
 makeQuizzes();progress();document.querySelector('#reset').addEventListener('click',()=>{solved.clear();makeQuizzes();progress();slider.value=-3;graphMode='log';document.querySelectorAll('[data-view]').forEach(v=>v.setAttribute('aria-pressed',String(v.dataset.view==='log')));plot();window.scrollTo({top:0,behavior:'smooth'});});
 </script><!-- Cloudflare Web Analytics -->
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"6ec2ae94e53b455283675075dbb7ed6a"}'></script>
 <!-- End Cloudflare Web Analytics -->
-<footer class="course-license-footer"><span>Educational content</span><span class="course-source-credit" style="display:block;max-width:65ch;margin:0 auto;font-size:12px;line-height:1.6">Adapted from Prof. Denis Kochan’s lecture notes and homeworks (NCKU and QFort).</span><div class="course-license-links"><a class="course-license-badge" rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a><a href="/statistical-mechanics-lessons/license.html">Scope and third-party exceptions ↗</a></div><a href="#">Back to top ↑</a></footer></body></html>
+<footer class="course-license-footer"><span>Educational content</span><div class="course-license-links"><a class="course-license-badge" rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a><a href="/statistical-mechanics-lessons/license.html">Scope and third-party exceptions ↗</a></div><a href="#">Back to top ↑</a></footer></body></html>
